@@ -519,6 +519,8 @@ function renderReport(name,ans){
     if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
   }),{threshold:.12});
   blocks.forEach(b=>io.observe(b));
+  /* 兜底：后台标签页/低帧率环境下 IO 可能不触发，2.5s 后强制显示全部区块 */
+  setTimeout(()=>{blocks.forEach(b=>b.classList.add("in"));},2500);
 }
 function animateNum(el,target,dur){
   const t0=performance.now();
